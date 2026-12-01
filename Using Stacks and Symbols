@@ -1,0 +1,42 @@
+import SwiftUI
+struct ContentView:View{
+    @State private var email=" "
+    @State private var password=" "
+    var body:some View{
+        Image(systemName:"moon.fill")
+        .font(.system(size:50))
+        .foregroundColor(.yellow)
+        .bold()
+        VStack{
+            Text("Welcome!")
+            .foregroundColor(.black)
+            Text("Enter Your Email")
+            .foregroundStyle(.blue)
+            .font(.system(size:17))
+
+            TextField("Placeholder", text: $email)
+             .textFieldStyle(.roundedBorder)
+             .multilineTextAlignment(.trailing)
+               .frame(maxWidth:.infinity, alignment: .trailing)
+
+            Text("Enter Password")
+             .foregroundColor(.blue)
+            SecureField("Password", text: $password)
+             .textFieldStyle(.roundedBorder)
+            
+        Button ("LOGIN"){
+            print("Clicked")
+        
+            
+             
+        }
+        .frame(maxWidth: .infinity)
+        .background(Color.blue)
+        .foregroundColor(.white)
+        .padding(.horizontal, 20)
+        
+        
+
+        }
+        }
+    }
