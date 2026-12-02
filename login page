@@ -1,0 +1,42 @@
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var name = ""
+    @State private var password = ""
+
+    var body: some View {
+        ZStack {
+            Color.blue.opacity(0.15)
+                .ignoresSafeArea()
+
+            VStack(spacing: 20) {
+
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 50))
+                    .foregroundColor(.blue)
+
+                Text("Login Page")
+                    .font(.largeTitle)
+                    .bold()
+
+                TextField("Enter Name", text: $name)
+                    .textFieldStyle(.roundedBorder)
+
+                SecureField("Enter Password", text: $password)
+                    .textFieldStyle(.roundedBorder)
+
+                Button("Login") {
+                    print("Login Successfully")
+                }
+                .foregroundColor(.white)
+                .padding()
+                .frame(maxWidth: .infinity)
+                .background(Color.blue)
+                .cornerRadius(10)
+            }
+            .padding()
+        }
+    }
+}
